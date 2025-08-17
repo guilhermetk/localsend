@@ -289,11 +289,18 @@ class LoadSelectionFromArgsAction extends AsyncReduxActionWithResult<SelectedSen
   Future<(List<CrossFile>, bool)> reduce() async {
     bool filesAdded = false;
     bool nextShare = false;
+    bool nextText = false;
+    
     for (final arg in args) {
       if (arg == '--share') {
         nextShare = true;
         continue;
       }
+      if (arg == '--text' || arg == '-t' || arg == '--message' || arg == '-m') {
+        nextText = true;
+        continue;
+      }
+      
       if (nextShare) {
         nextShare = false;
         final json = jsonDecode(arg);
@@ -309,6 +316,16 @@ class LoadSelectionFromArgsAction extends AsyncReduxActionWithResult<SelectedSen
         filesAdded = true;
         continue;
       }
+      
+      if (nextText) {
+        nextText = false;
+        if (arg.trim().isNotEmpty) {
+          dispatch(AddMessageAction(message: arg));
+          filesAdded = true;
+        }
+        continue;
+      }
+      
       if (arg.startsWith('-')) {
         continue;
       }
