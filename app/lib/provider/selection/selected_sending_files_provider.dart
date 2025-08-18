@@ -295,7 +295,7 @@ class LoadSelectionFromArgsAction extends AsyncReduxActionWithResult<SelectedSen
         nextShare = true;
         continue;
       }
-      if (arg == '--text' || arg == '-t' || arg == '--message' || arg == '-m') {
+      if (arg == '--text' || arg == '-t') {
         nextText = true;
         continue;
       }
