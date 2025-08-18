@@ -7,16 +7,16 @@ import 'package:logging/logging.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:uuid/uuid.dart';
 
-final _logger = Logger('TextSender');
+final _logger = Logger('SelectedTextMessages');
 const _uuid = Uuid();
 
-/// Manages text messages for sending.
+/// Manages text messages selected for sending.
 /// This provider specifically handles text content that will be sent to other devices.
-final textSenderProvider = ReduxProvider<TextSenderNotifier, List<TextMessage>>((ref) {
-  return TextSenderNotifier();
+final selectedTextMessagesProvider = ReduxProvider<SelectedTextMessagesNotifier, List<TextMessage>>((ref) {
+  return SelectedTextMessagesNotifier();
 });
 
-class TextSenderNotifier extends ReduxNotifier<List<TextMessage>> {
+class SelectedTextMessagesNotifier extends ReduxNotifier<List<TextMessage>> {
   @override
   List<TextMessage> init() => [];
 }
@@ -80,7 +80,7 @@ class TextMessage {
 }
 
 /// Adds a new text message to the queue
-class AddTextMessageAction extends ReduxAction<TextSenderNotifier, List<TextMessage>> {
+class AddTextMessageAction extends ReduxAction<SelectedTextMessagesNotifier, List<TextMessage>> {
   final String text;
   final int? index;
 
@@ -118,7 +118,7 @@ class AddTextMessageAction extends ReduxAction<TextSenderNotifier, List<TextMess
 }
 
 /// Updates an existing text message
-class UpdateTextMessageAction extends ReduxAction<TextSenderNotifier, List<TextMessage>> {
+class UpdateTextMessageAction extends ReduxAction<SelectedTextMessagesNotifier, List<TextMessage>> {
   final int index;
   final String newText;
 
@@ -169,7 +169,7 @@ class UpdateTextMessageAction extends ReduxAction<TextSenderNotifier, List<TextM
 }
 
 /// Removes a text message at the specified index
-class RemoveTextMessageAction extends ReduxAction<TextSenderNotifier, List<TextMessage>> {
+class RemoveTextMessageAction extends ReduxAction<SelectedTextMessagesNotifier, List<TextMessage>> {
   final int index;
 
   RemoveTextMessageAction(this.index);
@@ -189,7 +189,7 @@ class RemoveTextMessageAction extends ReduxAction<TextSenderNotifier, List<TextM
 }
 
 /// Removes a text message by its ID
-class RemoveTextMessageByIdAction extends ReduxAction<TextSenderNotifier, List<TextMessage>> {
+class RemoveTextMessageByIdAction extends ReduxAction<SelectedTextMessagesNotifier, List<TextMessage>> {
   final String messageId;
 
   RemoveTextMessageByIdAction(this.messageId);
@@ -208,7 +208,7 @@ class RemoveTextMessageByIdAction extends ReduxAction<TextSenderNotifier, List<T
 }
 
 /// Adds multiple text messages from a list of strings
-class AddMultipleTextMessagesAction extends ReduxAction<TextSenderNotifier, List<TextMessage>> {
+class AddMultipleTextMessagesAction extends ReduxAction<SelectedTextMessagesNotifier, List<TextMessage>> {
   final List<String> texts;
 
   AddMultipleTextMessagesAction(this.texts);
@@ -239,7 +239,7 @@ class AddMultipleTextMessagesAction extends ReduxAction<TextSenderNotifier, List
 }
 
 /// Clears all text messages
-class ClearTextMessagesAction extends ReduxAction<TextSenderNotifier, List<TextMessage>> {
+class ClearTextMessagesAction extends ReduxAction<SelectedTextMessagesNotifier, List<TextMessage>> {
   @override
   List<TextMessage> reduce() {
     _logger.info('Clearing all text messages (${state.length} messages)');
@@ -248,7 +248,7 @@ class ClearTextMessagesAction extends ReduxAction<TextSenderNotifier, List<TextM
 }
 
 /// Loads text messages from command line arguments
-class LoadTextFromArgsAction extends ReduxAction<TextSenderNotifier, List<TextMessage>> {
+class LoadTextFromArgsAction extends ReduxAction<SelectedTextMessagesNotifier, List<TextMessage>> {
   final List<String> args;
 
   LoadTextFromArgsAction(this.args);
@@ -283,7 +283,7 @@ class LoadTextFromArgsAction extends ReduxAction<TextSenderNotifier, List<TextMe
 }
 
 /// Converts all text messages to CrossFile objects for sending
-class GetCrossFilesAction extends ReduxAction<TextSenderNotifier, List<TextMessage>> {
+class GetCrossFilesAction extends ReduxAction<SelectedTextMessagesNotifier, List<TextMessage>> {
   @override
   List<TextMessage> reduce() {
     return state;
@@ -296,7 +296,7 @@ class GetCrossFilesAction extends ReduxAction<TextSenderNotifier, List<TextMessa
 }
 
 /// Gets statistics about the current text messages
-class GetTextStatsAction extends ReduxAction<TextSenderNotifier, List<TextMessage>> {
+class GetTextStatsAction extends ReduxAction<SelectedTextMessagesNotifier, List<TextMessage>> {
   @override
   List<TextMessage> reduce() {
     return state;

@@ -1,10 +1,10 @@
-# Text Sender Provider
+# Selected Text Messages Provider
 
-A dedicated provider for managing text messages in LocalSend, built using the same patterns as the `selected_sending_files_provider.dart`.
+A dedicated provider for managing selected text messages in LocalSend, built using the same patterns as the `selected_sending_files_provider.dart`.
 
 ## Overview
 
-The Text Sender Provider is a specialized state management solution for handling text messages that will be sent to other devices. It provides a clean separation between text message management and file management while maintaining compatibility with the existing sending infrastructure.
+The Selected Text Messages Provider is a specialized state management solution for handling text messages that will be sent to other devices. It provides a clean separation between text message management and file management while maintaining compatibility with the existing sending infrastructure.
 
 ## Key Features
 
@@ -30,7 +30,7 @@ class TextMessage {
 }
 ```
 
-#### `TextSenderNotifier`
+#### `SelectedTextMessagesNotifier`
 Redux-based state manager that maintains a list of `TextMessage` objects.
 
 ### Actions
@@ -56,22 +56,22 @@ Redux-based state manager that maintains a list of `TextMessage` objects.
 
 ```dart
 // Add a text message
-ref.redux(textSenderProvider).dispatch(
+ref.redux(selectedTextMessagesProvider).dispatch(
   AddTextMessageAction(text: "Hello World")
 );
 
 // Update an existing message
-ref.redux(textSenderProvider).dispatch(
+ref.redux(selectedTextMessagesProvider).dispatch(
   UpdateTextMessageAction(index: 0, newText: "Hello Universe")
 );
 
 // Remove a message
-ref.redux(textSenderProvider).dispatch(
+ref.redux(selectedTextMessagesProvider).dispatch(
   RemoveTextMessageAction(0)
 );
 
 // Clear all messages
-ref.redux(textSenderProvider).dispatch(
+ref.redux(selectedTextMessagesProvider).dispatch(
   ClearTextMessagesAction()
 );
 ```
@@ -81,7 +81,7 @@ ref.redux(textSenderProvider).dispatch(
 ```dart
 // Load text from command-line arguments
 final args = ['--text', 'Hello', '-t', 'World', '--message', 'Test'];
-ref.redux(textSenderProvider).dispatch(
+ref.redux(selectedTextMessagesProvider).dispatch(
   LoadTextFromArgsAction(args)
 );
 ```
@@ -91,7 +91,7 @@ ref.redux(textSenderProvider).dispatch(
 ```dart
 // Get CrossFile objects for sending
 final action = GetCrossFilesAction();
-ref.redux(textSenderProvider).dispatch(action);
+ref.redux(selectedTextMessagesProvider).dispatch(action);
 final crossFiles = action.getCrossFiles();
 
 // Transfer to main sending system
@@ -103,7 +103,7 @@ TextSenderIntegration.transferTextToSendingFiles(ref);
 ```dart
 // Get text statistics
 final action = GetTextStatsAction();
-ref.redux(textSenderProvider).dispatch(action);
+ref.redux(selectedTextMessagesProvider).dispatch(action);
 final stats = action.getStats();
 
 print('Total messages: ${stats.totalMessages}');
@@ -195,7 +195,7 @@ Comprehensive test suite covers:
 
 Run tests with:
 ```bash
-flutter test test/unit/provider/text_sender_provider_test.dart
+flutter test test/unit/provider/selected_text_messages_provider_test.dart
 ```
 
 ## Performance Considerations

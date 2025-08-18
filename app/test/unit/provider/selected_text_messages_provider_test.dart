@@ -1,15 +1,15 @@
 import 'package:common/model/file_type.dart';
-import 'package:localsend_app/provider/text/text_sender_provider.dart';
+import 'package:localsend_app/provider/selection/selected_text_messages_provider.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group('TextSenderProvider', () {
+  group('SelectedTextMessagesProvider', () {
     late ReduxNotifier<List<TextMessage>> notifier;
 
     setUp(() {
       notifier = ReduxNotifier.test(
-        redux: TextSenderNotifier(),
+        redux: SelectedTextMessagesNotifier(),
       );
     });
 
