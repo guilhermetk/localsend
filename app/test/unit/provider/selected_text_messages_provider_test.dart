@@ -21,7 +21,7 @@ void main() {
     group('AddTextMessageAction', () {
       test('should add a text message', () {
         const text = 'Hello World';
-        notifier.redux.dispatch(AddTextMessageAction(text: text));
+        notifier.dispatch(AddTextMessageAction(text: text));
 
         expect(notifier.state.length, 1);
         expect(notifier.state.first.content, text);
@@ -30,23 +30,23 @@ void main() {
       });
 
       test('should ignore empty text messages', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: '  '));
+        notifier.dispatch(AddTextMessageAction(text: '  '));
 
         expect(notifier.state, isEmpty);
       });
 
       test('should ignore duplicate content', () {
         const text = 'Hello World';
-        notifier.redux.dispatch(AddTextMessageAction(text: text));
-        notifier.redux.dispatch(AddTextMessageAction(text: text));
+        notifier.dispatch(AddTextMessageAction(text: text));
+        notifier.dispatch(AddTextMessageAction(text: text));
 
         expect(notifier.state.length, 1);
       });
 
       test('should add message at specific index', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'First'));
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Third'));
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Second', index: 1));
+        notifier.dispatch(AddTextMessageAction(text: 'First'));
+        notifier.dispatch(AddTextMessageAction(text: 'Third'));
+        notifier.dispatch(AddTextMessageAction(text: 'Second', index: 1));
 
         expect(notifier.state.length, 3);
         expect(notifier.state[0].content, 'First');
@@ -57,32 +57,32 @@ void main() {
 
     group('UpdateTextMessageAction', () {
       test('should update existing text message', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Original'));
-        notifier.redux.dispatch(UpdateTextMessageAction(index: 0, newText: 'Updated'));
+        notifier.dispatch(AddTextMessageAction(text: 'Original'));
+        notifier.dispatch(UpdateTextMessageAction(index: 0, newText: 'Updated'));
 
         expect(notifier.state.length, 1);
         expect(notifier.state.first.content, 'Updated');
       });
 
       test('should remove message if updated to empty text', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Original'));
-        notifier.redux.dispatch(UpdateTextMessageAction(index: 0, newText: '  '));
+        notifier.dispatch(AddTextMessageAction(text: 'Original'));
+        notifier.dispatch(UpdateTextMessageAction(index: 0, newText: '  '));
 
         expect(notifier.state, isEmpty);
       });
 
       test('should ignore invalid index', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Original'));
-        notifier.redux.dispatch(UpdateTextMessageAction(index: 5, newText: 'Updated'));
+        notifier.dispatch(AddTextMessageAction(text: 'Original'));
+        notifier.dispatch(UpdateTextMessageAction(index: 5, newText: 'Updated'));
 
         expect(notifier.state.length, 1);
         expect(notifier.state.first.content, 'Original');
       });
 
       test('should remove message if updated content is duplicate', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'First'));
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Second'));
-        notifier.redux.dispatch(UpdateTextMessageAction(index: 1, newText: 'First'));
+        notifier.dispatch(AddTextMessageAction(text: 'First'));
+        notifier.dispatch(AddTextMessageAction(text: 'Second'));
+        notifier.dispatch(UpdateTextMessageAction(index: 1, newText: 'First'));
 
         expect(notifier.state.length, 1);
         expect(notifier.state.first.content, 'First');
@@ -91,17 +91,17 @@ void main() {
 
     group('RemoveTextMessageAction', () {
       test('should remove message at index', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'First'));
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Second'));
-        notifier.redux.dispatch(RemoveTextMessageAction(0));
+        notifier.dispatch(AddTextMessageAction(text: 'First'));
+        notifier.dispatch(AddTextMessageAction(text: 'Second'));
+        notifier.dispatch(RemoveTextMessageAction(0));
 
         expect(notifier.state.length, 1);
         expect(notifier.state.first.content, 'Second');
       });
 
       test('should ignore invalid index', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'First'));
-        notifier.redux.dispatch(RemoveTextMessageAction(5));
+        notifier.dispatch(AddTextMessageAction(text: 'First'));
+        notifier.dispatch(RemoveTextMessageAction(5));
 
         expect(notifier.state.length, 1);
         expect(notifier.state.first.content, 'First');
@@ -110,16 +110,16 @@ void main() {
 
     group('RemoveTextMessageByIdAction', () {
       test('should remove message by ID', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Test'));
+        notifier.dispatch(AddTextMessageAction(text: 'Test'));
         final messageId = notifier.state.first.id;
-        notifier.redux.dispatch(RemoveTextMessageByIdAction(messageId));
+        notifier.dispatch(RemoveTextMessageByIdAction(messageId));
 
         expect(notifier.state, isEmpty);
       });
 
       test('should ignore non-existent ID', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Test'));
-        notifier.redux.dispatch(RemoveTextMessageByIdAction('non-existent'));
+        notifier.dispatch(AddTextMessageAction(text: 'Test'));
+        notifier.dispatch(RemoveTextMessageByIdAction('non-existent'));
 
         expect(notifier.state.length, 1);
       });
@@ -128,7 +128,7 @@ void main() {
     group('AddMultipleTextMessagesAction', () {
       test('should add multiple unique messages', () {
         final texts = ['First', 'Second', 'Third'];
-        notifier.redux.dispatch(AddMultipleTextMessagesAction(texts));
+        notifier.dispatch(AddMultipleTextMessagesAction(texts));
 
         expect(notifier.state.length, 3);
         expect(notifier.state.map((m) => m.content).toList(), texts);
@@ -136,7 +136,7 @@ void main() {
 
       test('should ignore empty and duplicate messages', () {
         final texts = ['First', '', 'First', 'Second', '  ', 'Second'];
-        notifier.redux.dispatch(AddMultipleTextMessagesAction(texts));
+        notifier.dispatch(AddMultipleTextMessagesAction(texts));
 
         expect(notifier.state.length, 2);
         expect(notifier.state.map((m) => m.content).toSet(), {'First', 'Second'});
@@ -145,9 +145,9 @@ void main() {
 
     group('ClearTextMessagesAction', () {
       test('should clear all messages', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'First'));
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Second'));
-        notifier.redux.dispatch(ClearTextMessagesAction());
+        notifier.dispatch(AddTextMessageAction(text: 'First'));
+        notifier.dispatch(AddTextMessageAction(text: 'Second'));
+        notifier.dispatch(ClearTextMessagesAction());
 
         expect(notifier.state, isEmpty);
       });
@@ -156,7 +156,7 @@ void main() {
     group('LoadTextFromArgsAction', () {
       test('should load text from --text argument', () {
         final args = ['--text', 'Hello World'];
-        notifier.redux.dispatch(LoadTextFromArgsAction(args));
+        notifier.dispatch(LoadTextFromArgsAction(args));
 
         expect(notifier.state.length, 1);
         expect(notifier.state.first.content, 'Hello World');
@@ -164,7 +164,7 @@ void main() {
 
       test('should load text from -t argument', () {
         final args = ['-t', 'Short text'];
-        notifier.redux.dispatch(LoadTextFromArgsAction(args));
+        notifier.dispatch(LoadTextFromArgsAction(args));
 
         expect(notifier.state.length, 1);
         expect(notifier.state.first.content, 'Short text');
@@ -172,7 +172,7 @@ void main() {
 
       test('should load text from --message argument', () {
         final args = ['--message', 'Test message'];
-        notifier.redux.dispatch(LoadTextFromArgsAction(args));
+        notifier.dispatch(LoadTextFromArgsAction(args));
 
         expect(notifier.state.length, 1);
         expect(notifier.state.first.content, 'Test message');
@@ -180,7 +180,7 @@ void main() {
 
       test('should load text from -m argument', () {
         final args = ['-m', 'Another message'];
-        notifier.redux.dispatch(LoadTextFromArgsAction(args));
+        notifier.dispatch(LoadTextFromArgsAction(args));
 
         expect(notifier.state.length, 1);
         expect(notifier.state.first.content, 'Another message');
@@ -188,7 +188,7 @@ void main() {
 
       test('should load multiple text messages', () {
         final args = ['--text', 'First', '-t', 'Second', '--message', 'Third'];
-        notifier.redux.dispatch(LoadTextFromArgsAction(args));
+        notifier.dispatch(LoadTextFromArgsAction(args));
 
         expect(notifier.state.length, 3);
         expect(notifier.state.map((m) => m.content).toList(), ['First', 'Second', 'Third']);
@@ -196,7 +196,7 @@ void main() {
 
       test('should ignore empty text arguments', () {
         final args = ['--text', '  ', '-t', 'Valid'];
-        notifier.redux.dispatch(LoadTextFromArgsAction(args));
+        notifier.dispatch(LoadTextFromArgsAction(args));
 
         expect(notifier.state.length, 1);
         expect(notifier.state.first.content, 'Valid');
@@ -205,11 +205,11 @@ void main() {
 
     group('GetCrossFilesAction', () {
       test('should return CrossFile objects for all messages', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'First'));
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Second'));
+        notifier.dispatch(AddTextMessageAction(text: 'First'));
+        notifier.dispatch(AddTextMessageAction(text: 'Second'));
 
         final action = GetCrossFilesAction();
-        notifier.redux.dispatch(action);
+        notifier.dispatch(action);
         final crossFiles = action.getCrossFiles();
 
         expect(crossFiles.length, 2);
@@ -220,11 +220,11 @@ void main() {
 
     group('GetTextStatsAction', () {
       test('should return correct statistics', () {
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Hi'));
-        notifier.redux.dispatch(AddTextMessageAction(text: 'Hello World'));
+        notifier.dispatch(AddTextMessageAction(text: 'Hi'));
+        notifier.dispatch(AddTextMessageAction(text: 'Hello World'));
 
         final action = GetTextStatsAction();
-        notifier.redux.dispatch(action);
+        notifier.dispatch(action);
         final stats = action.getStats();
 
         expect(stats.totalMessages, 2);
@@ -235,7 +235,7 @@ void main() {
 
       test('should handle empty state', () {
         final action = GetTextStatsAction();
-        notifier.redux.dispatch(action);
+        notifier.dispatch(action);
         final stats = action.getStats();
 
         expect(stats.totalMessages, 0);
